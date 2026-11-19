@@ -11,16 +11,17 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Brifie"
+        android:text="@string/texto"
         android:textSize="32sp"
         android:textStyle="bold"
         android:textColor="#FFFFFF"
         android:layout_marginBottom="32dp"/>
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilEmail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Correo electrónico"
+        android:hint="@string/hint_email"
         app:hintTextColor="#FFFFFF"
         android:textColorHint="#A0A0A0"
         android:layout_marginBottom="16dp">
@@ -34,9 +35,10 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilPassword"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Contraseña"
+        android:hint="@string/hint_password"
         app:passwordToggleEnabled="true"
         app:passwordToggleTint="#FFFFFF"
         app:hintTextColor="#FFFFFF"
@@ -55,7 +57,7 @@
         android:id="@+id/btnLogin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Entrar"
+        android:text="@string/btn_login"
         android:layout_marginBottom="24dp"/>
 
     <TextView
@@ -66,7 +68,7 @@
         android:clickable="true"
         android:focusable="true"
         android:minHeight="48dp"
-        android:text="Registrarse"
+        android:text="@string/link_registro"
         android:textColor="#3DDC84"
         android:textStyle="bold" />
 
@@ -77,7 +79,7 @@
         android:clickable="true"
         android:focusable="true"
         android:minHeight="48dp"
-        android:text="He olvidado mi contraseña"
+        android:text="@string/link_olvidado"
         android:textColor="#A0A0A0" />
 
 </LinearLayout>

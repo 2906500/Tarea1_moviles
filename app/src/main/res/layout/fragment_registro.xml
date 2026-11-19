@@ -11,16 +11,17 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Crear Cuenta"
+        android:text="@string/title_registro"
         android:textSize="32sp"
         android:textStyle="bold"
         android:textColor="#FFFFFF"
         android:layout_marginBottom="32dp"/>
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilNombre"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nombre completo"
+        android:hint="@string/hint_nombre"
         app:hintTextColor="#FFFFFF"
         android:textColorHint="#A0A0A0"
         android:layout_marginBottom="16dp">
@@ -34,9 +35,10 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilEmailRegistro"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Correo electrónico"
+        android:hint="@string/hint_email"
         app:hintTextColor="#FFFFFF"
         android:textColorHint="#A0A0A0"
         android:layout_marginBottom="16dp">
@@ -50,9 +52,10 @@
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilPasswordRegistro"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Contraseña"
+        android:hint="@string/hint_password"
         app:passwordToggleEnabled="true"
         app:passwordToggleTint="#FFFFFF"
         app:hintTextColor="#FFFFFF"
@@ -71,14 +74,14 @@
         android:id="@+id/btnRegistrar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Registrarse"
+        android:text="@string/btn_registrar"
         android:layout_marginBottom="24dp"/>
 
     <TextView
         android:id="@+id/VolverLogin"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Iniciar sesión"
+        android:text="@string/link_iniciar_sesion"
         android:textColor="#3DDC84"
         android:textStyle="bold"/>
 

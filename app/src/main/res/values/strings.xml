@@ -1,7 +1,44 @@
 <resources>
     <string name="app_name">Tarea1</string>
     <string name="texto">Brifie</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
-    <!-- TODO: Remove or change this placeholder text -->
+
+    <!-- Inicio -->
+    <string name="btn_empezar">Empezar</string>
+
+    <!-- Campos comunes -->
+    <string name="hint_email">Correo electrónico</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="hint_nombre">Nombre completo</string>
+
+    <!-- Login -->
+    <string name="btn_login">Entrar</string>
+    <string name="link_registro">Registrarse</string>
+    <string name="link_olvidado">He olvidado mi contraseña</string>
+
+    <!-- Registro -->
+    <string name="title_registro">Crear Cuenta</string>
+    <string name="btn_registrar">Registrarse</string>
+    <string name="link_iniciar_sesion">Iniciar sesión</string>
+
+    <!-- Recuperación -->
+    <string name="title_recuperar">Recuperar contraseña</string>
+    <string name="btn_recuperar">Enviar instrucciones</string>
+    <string name="link_volver_login">Volver al inicio de sesión</string>
+
+    <!-- Mensajes (Toast) -->
+    <string name="msg_login_ok">Sesión iniciada correctamente</string>
+    <string name="msg_registro_ok">Cuenta creada correctamente</string>
+    <string name="msg_recuperacion_ok">Hemos enviado las instrucciones a %1$s</string>
+
+    <!-- Errores de validación -->
+    <string name="err_form_invalid">Revisa los campos marcados con error</string>
+    <string name="err_name_empty">Introduce tu nombre</string>
+    <string name="err_name_short">El nombre debe tener al menos 2 caracteres</string>
+    <string name="err_email_empty">El correo electrónico es obligatorio</string>
+    <string name="err_email_format">Formato de correo no válido (ej. nombre@correo.com)</string>
+    <string name="err_password_empty">La contraseña es obligatoria</string>
+    <string name="err_password_short">La contraseña debe tener al menos 6 caracteres</string>
+
+    <!-- Home -->
+    <string name="home">HomeFragment</string>
 </resources>

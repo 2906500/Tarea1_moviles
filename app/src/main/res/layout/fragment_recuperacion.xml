@@ -11,7 +11,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Recuperar contraseña"
+        android:text="@string/title_recuperar"
         android:textSize="32sp"
         android:textStyle="bold"
         android:textColor="#FFFFFF"
@@ -20,7 +20,7 @@
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Correo electrónico"
+        android:hint="@string/hint_email"
         app:hintTextColor="#FFFFFF"
         android:textColorHint="#A0A0A0"
         android:layout_marginBottom="24dp">
@@ -37,14 +37,14 @@
         android:id="@+id/btnRecuperar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Enviar instrucciones"
+        android:text="@string/btn_recuperar"
         android:layout_marginBottom="24dp"/>
 
     <TextView
         android:id="@+id/VolverLoginDesdeRecuperacion"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Volver al inicio de sesión"
+        android:text="@string/link_volver_login"
         android:textColor="#3DDC84"
         android:textStyle="bold"/>
 
