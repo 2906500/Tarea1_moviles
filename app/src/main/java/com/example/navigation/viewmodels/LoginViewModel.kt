@@ -32,7 +32,6 @@ class LoginViewModel : ViewModel() {
         }
     }
 
-    // ---- Validaciones ----
     @StringRes
     fun validateEmail(value: String): Int? = Validators.email(value)
 

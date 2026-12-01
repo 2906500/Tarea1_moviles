@@ -21,12 +21,10 @@ import com.example.navigation.viewmodels.RegistroUiState
 import com.example.navigation.viewmodels.RegistroViewModel
 import kotlinx.coroutines.launch
 
-/** Pantalla de Registro: admite vertical y horizontal (layout / layout-land). */
 class RegistroFragment : Fragment() {
 
     private var _binding: FragmentRegistroBinding? = null
     private val binding get() = _binding!!
-    // El ViewModel sobrevive a la rotación: conserva lo escrito
     private val viewModel: RegistroViewModel by viewModels()
 
     override fun onCreateView(
@@ -40,7 +38,6 @@ class RegistroFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Cada letra añadida o eliminada actualiza el estado en el ViewModel
         binding.Nombre.doOnTextChanged { text, _, _, _ ->
             viewModel.onEvent(RegistroUiEvent.NombreChanged(text?.toString() ?: ""))
         }
@@ -63,12 +60,12 @@ class RegistroFragment : Fragment() {
     }
 
     private fun render(state: RegistroUiState) {
-        // Restaura los datos tras girar la pantalla (solo escribe si difiere)
+
         if (binding.Nombre.text?.toString() != state.nombre) binding.Nombre.setText(state.nombre)
         if (binding.EmailRegistro.text?.toString() != state.email) binding.EmailRegistro.setText(state.email)
         if (binding.PasswordRegistro.text?.toString() != state.password) binding.PasswordRegistro.setText(state.password)
 
-        // Errores con la propiedad `error` de TextInputLayout
+
         binding.tilNombre.error = state.nombreError?.let { getString(it) }
         binding.tilEmailRegistro.error = state.emailError?.let { getString(it) }
         binding.tilPasswordRegistro.error = state.passwordError?.let { getString(it) }

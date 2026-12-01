@@ -37,7 +37,7 @@ class LoginFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Cada letra añadida o eliminada actualiza el estado en el ViewModel
+
         binding.Email.doOnTextChanged { text, _, _, _ ->
             viewModel.onEvent(LoginUiEvent.EmailChanged(text?.toString() ?: ""))
         }
@@ -62,11 +62,11 @@ class LoginFragment : Fragment() {
     }
 
     private fun render(state: LoginUiState) {
-        // Restaura el texto (p. ej. al volver atrás) solo si difiere, para no mover el cursor
+
         if (binding.Email.text?.toString() != state.email) binding.Email.setText(state.email)
         if (binding.Password.text?.toString() != state.password) binding.Password.setText(state.password)
 
-        // Errores con la propiedad `error` de TextInputLayout
+
         binding.tilEmail.error = state.emailError?.let { getString(it) }
         binding.tilPassword.error = state.passwordError?.let { getString(it) }
     }

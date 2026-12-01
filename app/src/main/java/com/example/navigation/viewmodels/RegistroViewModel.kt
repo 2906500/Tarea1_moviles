@@ -35,7 +35,6 @@ class RegistroViewModel : ViewModel() {
         }
     }
 
-    // ---- Validaciones ----
     @StringRes
     fun validateNombre(value: String): Int? = Validators.nombre(value)
 
