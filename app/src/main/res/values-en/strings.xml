@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Tarea1</string>
     <string name="texto">Brifie</string>
 
 
@@ -40,5 +39,57 @@
     <string name="err_password_short">The password must be at least 6 characters long</string>
 
 
-    <string name="home">HomeFragment</string>
+
+
+    <!-- Tarea 3: menús / Scaffold -->
+    <string name="app_name">Brifie</string>
+    <string name="label_inicio">Start</string>
+    <string name="label_login">Login</string>
+    <string name="label_registro">Sign up</string>
+    <string name="label_recuperacion">Recovery</string>
+    <string name="label_tab">List</string>
+    <string name="label_contact">Contact</string>
+    <string name="label_preferences">Preferences</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="search">Search</string>
+    <string name="sort">Sort</string>
+    <string name="search_hint">Search by title…</string>
+    <string name="menu_list">List</string>
+    <string name="menu_contact">Contact</string>
+    <string name="menu_preferences">Preferences</string>
+    <string name="menu_logout">Log out</string>
+    <string name="user">User</string>
+    <string name="user_image">User image</string>
+    <string name="add_item">Add item</string>
+    <string name="tab_list">List</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="fav_description">Add or remove from favorites</string>
+    <string name="empty_favorites">You have no favorites yet</string>
+    <string name="contact_title">Contact</string>
+    <string name="contact_call">Call</string>
+    <string name="contact_whatsapp">Send WhatsApp</string>
+    <string name="contact_email">Send email</string>
+    <string name="contact_email_subject">Inquiry from the app</string>
+    <string name="error_no_app">There is no app available for this action</string>
+    <string name="preferences_title">Preferences</string>
+    <string name="pref_language">Language (Spanish / English)</string>
+    <string name="pref_theme">Theme (Light / Dark)</string>
+    <string name="pref_notifications">Notifications (Push / Email)</string>
+    <string name="item_1_title">Inflation eases</string>
+    <string name="item_1_desc">Prices are rising more slowly than in the previous quarter, according to the latest published data.</string>
+    <string name="item_2_title">Record for renewable energy</string>
+    <string name="item_2_desc">Clean generation reaches its highest monthly share and reduces the use of fossil fuels.</string>
+    <string name="item_3_title">AI arrives in classrooms</string>
+    <string name="item_3_desc">Several schools are testing study assistants to support teachers.</string>
+    <string name="item_4_title">Progress in lunar exploration</string>
+    <string name="item_4_desc">A new mission confirms the schedule for returning to the surface of the Moon.</string>
+    <string name="item_5_title">Tourism tops previous figures</string>
+    <string name="item_5_desc">The sector welcomes more visitors than before the pandemic, with rural tourism booming.</string>
+    <string name="item_6_title">Global climate summit</string>
+    <string name="item_6_desc">Countries discuss new commitments to reduce greenhouse gas emissions.</string>
+    <string name="item_7_title">Electric transport on the rise</string>
+    <string name="item_7_desc">Electric vehicle sales are growing and the charging network keeps expanding.</string>
+    <string name="item_8_title">New antibiotic under study</string>
+    <string name="item_8_desc">A research team presents promising results against resistant bacteria.</string>
 </resources>

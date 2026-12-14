@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Tarea1</string>
     <string name="texto">Brifie</string>
 
 
@@ -40,5 +39,57 @@
     <string name="err_password_short">La contraseña debe tener al menos 6 caracteres</string>
 
 
-    <string name="home">HomeFragment</string>
+
+
+    <!-- Tarea 3: menús / Scaffold -->
+    <string name="app_name">Brifie</string>
+    <string name="label_inicio">Inicio</string>
+    <string name="label_login">Login</string>
+    <string name="label_registro">Registro</string>
+    <string name="label_recuperacion">Recuperación</string>
+    <string name="label_tab">Lista</string>
+    <string name="label_contact">Contacto</string>
+    <string name="label_preferences">Preferencias</string>
+    <string name="navigation_drawer_open">Abrir menú lateral</string>
+    <string name="navigation_drawer_close">Cerrar menú lateral</string>
+    <string name="search">Buscar</string>
+    <string name="sort">Ordenar</string>
+    <string name="search_hint">Buscar por título…</string>
+    <string name="menu_list">Lista</string>
+    <string name="menu_contact">Contacto</string>
+    <string name="menu_preferences">Preferencias</string>
+    <string name="menu_logout">Cerrar sesión</string>
+    <string name="user">Usuario</string>
+    <string name="user_image">Imagen de usuario</string>
+    <string name="add_item">Añadir elemento</string>
+    <string name="tab_list">Lista</string>
+    <string name="tab_favorites">Favoritos</string>
+    <string name="fav_description">Marcar o desmarcar como favorito</string>
+    <string name="empty_favorites">Todavía no tienes favoritos</string>
+    <string name="contact_title">Contacto</string>
+    <string name="contact_call">Llamar</string>
+    <string name="contact_whatsapp">Enviar WhatsApp</string>
+    <string name="contact_email">Enviar email</string>
+    <string name="contact_email_subject">Consulta desde la app</string>
+    <string name="error_no_app">No hay ninguna aplicación disponible para esta acción</string>
+    <string name="preferences_title">Preferencias</string>
+    <string name="pref_language">Idioma (Español / Inglés)</string>
+    <string name="pref_theme">Tema (Claro / Oscuro)</string>
+    <string name="pref_notifications">Notificaciones (Push / Email)</string>
+    <string name="item_1_title">La inflación se modera</string>
+    <string name="item_1_desc">Los precios suben a menor ritmo que el trimestre anterior, según los últimos datos publicados.</string>
+    <string name="item_2_title">Récord de energías renovables</string>
+    <string name="item_2_desc">La generación limpia alcanza su mayor cuota mensual y reduce el uso de combustibles fósiles.</string>
+    <string name="item_3_title">La IA llega a las aulas</string>
+    <string name="item_3_desc">Varios centros educativos prueban asistentes de estudio para apoyar al profesorado.</string>
+    <string name="item_4_title">Avances en la exploración lunar</string>
+    <string name="item_4_desc">Una nueva misión confirma el calendario para volver a la superficie de la Luna.</string>
+    <string name="item_5_title">El turismo supera las cifras previas</string>
+    <string name="item_5_desc">El sector recibe más visitantes que antes de la pandemia, con especial auge del turismo rural.</string>
+    <string name="item_6_title">Cumbre mundial sobre el clima</string>
+    <string name="item_6_desc">Los países debaten nuevos compromisos para reducir las emisiones de gases de efecto invernadero.</string>
+    <string name="item_7_title">Auge del transporte eléctrico</string>
+    <string name="item_7_desc">Las ventas de vehículos eléctricos crecen y se amplía la red de puntos de recarga.</string>
+    <string name="item_8_title">Nuevo antibiótico en estudio</string>
+    <string name="item_8_desc">Un equipo de investigación presenta resultados prometedores contra bacterias resistentes.</string>
 </resources>

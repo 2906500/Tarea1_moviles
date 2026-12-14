@@ -5,10 +5,17 @@
     android:id="@+id/nav_graph"
     app:startDestination="@id/inicioFragment">
 
+    <!-- Acción global: cerrar sesión desde cualquier pantalla del Scaffold -->
+    <action
+        android:id="@+id/action_global_loginFragment"
+        app:destination="@id/loginFragment"
+        app:popUpTo="@id/nav_graph"
+        app:popUpToInclusive="true" />
+
     <fragment
         android:id="@+id/inicioFragment"
-        android:name="com.example.navigation.Fragments.inicio"
-        android:label="Inicio"
+        android:name="com.example.navigation.fragments.inicio"
+        android:label="@string/label_inicio"
         tools:layout="@layout/fragment_inicio">
         <action
             android:id="@+id/action_inicio_to_login"
@@ -17,8 +24,8 @@
 
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.example.navigation.Fragments.LoginFragment"
-        android:label="Login"
+        android:name="com.example.navigation.fragments.LoginFragment"
+        android:label="@string/label_login"
         tools:layout="@layout/fragment_login">
         <action
             android:id="@+id/action_login_to_registro"
@@ -27,28 +34,41 @@
             android:id="@+id/action_login_to_recuperacion"
             app:destination="@id/recuperacionFragment" />
         <action
-            android:id="@+id/action_login_to_home"
-            app:destination="@id/homeFragment"
+            android:id="@+id/action_login_to_tab"
+            app:destination="@id/tabFragment"
             app:popUpTo="@id/nav_graph"
             app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
         android:id="@+id/registroFragment"
-        android:name="com.example.navigation.Fragments.RegistroFragment"
-        android:label="Registro"
+        android:name="com.example.navigation.fragments.RegistroFragment"
+        android:label="@string/label_registro"
         tools:layout="@layout/fragment_registro" />
 
     <fragment
         android:id="@+id/recuperacionFragment"
-        android:name="com.example.navigation.Fragments.RecuperacionFragment"
-        android:label="Recuperación"
+        android:name="com.example.navigation.fragments.RecuperacionFragment"
+        android:label="@string/label_recuperacion"
         tools:layout="@layout/fragment_recuperacion" />
 
+    <!-- Pantallas del Scaffold (menú inferior / menú lateral) -->
     <fragment
-        android:id="@+id/homeFragment"
-        android:name="com.example.navigation.Fragments.HomeFragment"
-        android:label="Home"
-        tools:layout="@layout/fragment_home" />
+        android:id="@+id/tabFragment"
+        android:name="com.example.navigation.fragments.TabFragment"
+        android:label="@string/label_tab"
+        tools:layout="@layout/fragment_tab" />
+
+    <fragment
+        android:id="@+id/contactFragment"
+        android:name="com.example.navigation.fragments.ContactFragment"
+        android:label="@string/label_contact"
+        tools:layout="@layout/fragment_contact" />
+
+    <fragment
+        android:id="@+id/preferencesFragment"
+        android:name="com.example.navigation.fragments.PreferencesFragment"
+        android:label="@string/label_preferences"
+        tools:layout="@layout/fragment_preferences" />
 
 </navigation>
