@@ -20,7 +20,6 @@ class ListFragment : Fragment() {
     private var _binding: FragmentListBinding? = null
     private val binding get() = _binding!!
 
-    // ViewModel compartido con MainActivity (búsqueda y ordenación) y FavFragment
     private val viewModel: ListViewModel by activityViewModels()
 
     override fun onCreateView(
@@ -38,7 +37,6 @@ class ListFragment : Fragment() {
         binding.rvItems.layoutManager = LinearLayoutManager(requireContext())
         binding.rvItems.adapter = adapter
 
-        // Los elementos se cargan desde el ViewModel
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.items.collect { items ->
@@ -49,7 +47,6 @@ class ListFragment : Fragment() {
         }
     }
 
-    // El botón flotante solo es visible mientras se muestra este fragment
     override fun onResume() {
         super.onResume()
         viewModel.setFabVisible(true)

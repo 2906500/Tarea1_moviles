@@ -10,7 +10,6 @@ import com.example.navigation.databinding.FragmentTabBinding
 import com.example.navigation.viewpager.ViewPagerAdapter
 import com.google.android.material.tabs.TabLayoutMediator
 
-// Primer ítem del menú inferior: pestañas Lista y Favoritos (TabLayout + ViewPager2)
 class TabFragment : Fragment() {
 
     private var _binding: FragmentTabBinding? = null

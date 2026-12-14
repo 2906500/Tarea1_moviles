@@ -36,19 +36,16 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var navController: NavController
 
-    // ViewModel compartido con ListFragment y FavFragment
     private val listViewModel: ListViewModel by viewModels()
 
-    // Items del menú superior (se muestran solo dentro del TabFragment)
     private var searchItem: MenuItem? = null
     private var sortItem: MenuItem? = null
     private var showListActions = false
 
-    // El ViewModel pide mostrar el botón flotante (solo ListFragment)
     private var fabRequested = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // La StatusBar y la barra de navegación del sistema no se mezclan con el Scaffold
+
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
@@ -70,7 +67,6 @@ class MainActivity : AppCompatActivity() {
         setupDestinationListener()
     }
 
-    /* STATUSBAR: el contenido del Scaffold (y el menú lateral) se colocan debajo de la StatusBar */
     private fun setupWindowInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.drawerLayout) { _, insets ->
             val bars = insets.getInsets(
@@ -89,11 +85,9 @@ class MainActivity : AppCompatActivity() {
 
     /* TOOLBAR */
     private fun setupToolbar() {
-        /* Establece la Toolbar como nueva ActionBar */
         setSupportActionBar(binding.toolbar)
 
         addMenuProvider(object : MenuProvider {
-            /* Infla la vista del menú */
             override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
                 menuInflater.inflate(R.menu.toolbar, menu)
 
@@ -103,7 +97,6 @@ class MainActivity : AppCompatActivity() {
                 val searchView = searchItem?.actionView as SearchView
                 searchView.queryHint = getString(R.string.search_hint)
 
-                // Escucha cambios en el texto: el filtrado se hace en el ViewModel
                 searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
                     override fun onQueryTextSubmit(query: String?): Boolean {
                         return false
@@ -119,11 +112,9 @@ class MainActivity : AppCompatActivity() {
                 updateListActions()
             }
 
-            /* Gestiona evento onClick */
             override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
                 return when (menuItem.itemId) {
                     R.id.action_sort -> {
-                        // Ordena de forma ascendente / descendente en cada click
                         listViewModel.toggleSortOrder()
                         true
                     }
@@ -133,16 +124,13 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    // La lupa y el icono de ordenación solo se ven en el TabFragment
     private fun updateListActions() {
         if (!showListActions) searchItem?.collapseActionView()
         searchItem?.isVisible = showListActions
         sortItem?.isVisible = showListActions
     }
 
-    /* DRAWER MENU */
     private fun setupDrawerMenu() {
-        // Botón hamburguesa sincronizado con el estado del DrawerLayout
         val toggle = ActionBarDrawerToggle(
             this, binding.drawerLayout, binding.toolbar,
             R.string.navigation_drawer_open, R.string.navigation_drawer_close
@@ -175,7 +163,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /* BOTTOM NAVIGATION MENU */
     private fun setupBottomNavigation() {
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
@@ -196,7 +183,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Cambia el fragment mostrado en el FragmentContainerView usando Navigation
     private fun navigateToSection(destinationId: Int) {
         if (navController.currentDestination?.id == destinationId) return
 
@@ -212,7 +198,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // Si el menú lateral está abierto, el botón atrás lo cierra
     private fun setupBackNavigation() {
         val drawerBackCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
@@ -232,7 +217,6 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    /* FLOATING ACTION BUTTON: solo visible en ListFragment (de momento no hace nada más) */
     private fun setupFloatingActionButton() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -252,14 +236,12 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /* Muestra u oculta los menús según el fragment que se esté mostrando */
     private fun setupDestinationListener() {
         navController.addOnDestinationChangedListener { _, destination, _ ->
             val inScaffold = destination.id == R.id.tabFragment
                     || destination.id == R.id.contactFragment
                     || destination.id == R.id.preferencesFragment
 
-            // Menús ocultos en Inicio, Login, Registro y Recuperación
             binding.appBarLayout.isVisible = inScaffold
             binding.bottomNavigation.isVisible = inScaffold
             binding.drawerLayout.setDrawerLockMode(
@@ -267,12 +249,10 @@ class MainActivity : AppCompatActivity() {
                 else DrawerLayout.LOCK_MODE_LOCKED_CLOSED
             )
 
-            // Lupa, ordenación y botón flotante: solo en el TabFragment
             showListActions = destination.id == R.id.tabFragment
             updateListActions()
             updateFab()
 
-            // Mantiene sincronizado el ítem seleccionado en ambos menús
             when (destination.id) {
                 R.id.tabFragment -> {
                     binding.bottomNavigation.menu.findItem(R.id.bnm_list).isChecked = true

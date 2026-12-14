@@ -8,28 +8,20 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/**
- * ViewModel compartido (Activity) para ListFragment, FavFragment y MainActivity.
- * Aquí se gestiona la lista de elementos, el filtrado por texto, la ordenación
- * y los favoritos (lógica de negocio), no en el Adapter ni en el Fragment.
- */
+
 class ListViewModel(application: Application) : AndroidViewModel(application) {
 
-    // Lista completa de elementos (sin filtrar)
     private var allItems: List<Item> = loadItems()
 
     private var searchText: String = ""
     private var ascending: Boolean = true
 
-    // Lista filtrada y ordenada que muestra ListFragment
     private val _items = MutableStateFlow<List<Item>>(emptyList())
     val items: StateFlow<List<Item>> = _items.asStateFlow()
 
-    // Lista filtrada y ordenada de favoritos que muestra FavFragment
     private val _favItems = MutableStateFlow<List<Item>>(emptyList())
     val favItems: StateFlow<List<Item>> = _favItems.asStateFlow()
 
-    // Visibilidad del FloatingActionButton (solo se ve en ListFragment)
     private val _fabVisible = MutableStateFlow(false)
     val fabVisible: StateFlow<Boolean> = _fabVisible.asStateFlow()
 
@@ -37,7 +29,6 @@ class ListViewModel(application: Application) : AndroidViewModel(application) {
         refresh()
     }
 
-    // Datos de prueba, tomados de strings.xml (disponibles en español e inglés)
     private fun loadItems(): List<Item> {
         val app = getApplication<Application>()
         return listOf(
@@ -52,19 +43,16 @@ class ListViewModel(application: Application) : AndroidViewModel(application) {
         )
     }
 
-    // Se llama desde la SearchView (OnQueryTextListener)
     fun setSearchText(text: String) {
         searchText = text
         refresh()
     }
 
-    // Se llama al hacer click en el botón "sort": alterna ascendente / descendente
     fun toggleSortOrder() {
         ascending = !ascending
         refresh()
     }
 
-    // Se llama al hacer click en el icono de favorito de un elemento
     fun toggleFavorite(item: Item) {
         allItems = allItems.map {
             if (it.id == item.id) it.copy(fav = !it.fav) else it
@@ -76,7 +64,6 @@ class ListViewModel(application: Application) : AndroidViewModel(application) {
         _fabVisible.value = visible
     }
 
-    // Aplica filtrado por texto y ordenación, y actualiza las dos listas
     private fun refresh() {
         val filtered = if (searchText.isBlank()) {
             allItems

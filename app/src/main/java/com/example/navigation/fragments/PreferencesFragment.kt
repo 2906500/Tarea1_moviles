@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.example.navigation.databinding.FragmentPreferencesBinding
 
-// De momento solo se implementa el apartado visual (3 MaterialSwitch)
 class PreferencesFragment : Fragment() {
 
     private var _binding: FragmentPreferencesBinding? = null

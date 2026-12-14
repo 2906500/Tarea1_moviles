@@ -5,7 +5,6 @@ import androidx.viewpager2.adapter.FragmentStateAdapter
 import com.example.navigation.fragments.FavFragment
 import com.example.navigation.fragments.ListFragment
 
-// Adaptador que gestiona las pestañas (Lista / Favoritos) del TabFragment
 class ViewPagerAdapter(fragment: Fragment) : FragmentStateAdapter(fragment) {
 
     override fun getItemCount(): Int = 2

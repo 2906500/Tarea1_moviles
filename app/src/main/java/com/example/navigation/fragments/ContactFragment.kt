@@ -28,14 +28,12 @@ class ContactFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        //Llamada -> No necesita la gestión de un permiso peligroso
         binding.btnCall.setOnClickListener {
             val intent = Intent(Intent.ACTION_DIAL)
             intent.data = Uri.parse("tel:+34123456789")
             launchIntent(intent)
         }
 
-        //WhatsApp -> No necesita la gestión de un permiso peligroso
         binding.btnWhatsApp.setOnClickListener {
             val url = "https://wa.me/34123456789" // Número en formato internacional
             val intent = Intent(Intent.ACTION_VIEW)
@@ -43,7 +41,6 @@ class ContactFragment : Fragment() {
             launchIntent(intent)
         }
 
-        //Email -> No necesita la gestión de un permiso peligroso
         binding.btnEmail.setOnClickListener {
             val intent = Intent(Intent.ACTION_SENDTO)
             intent.data = Uri.parse("mailto:info@brifie.com")
@@ -52,7 +49,6 @@ class ContactFragment : Fragment() {
         }
     }
 
-    // Lanza el Intent; si no hay ninguna app que lo gestione, avisa al usuario
     private fun launchIntent(intent: Intent) {
         try {
             startActivity(intent)
