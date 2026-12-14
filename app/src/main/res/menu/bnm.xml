@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/bnm_list"
+        android:icon="@drawable/ic_list"
+        android:title="@string/menu_list" />
+    <item
+        android:id="@+id/bnm_contact"
+        android:icon="@drawable/ic_contact"
+        android:title="@string/menu_contact" />
+    <item
+        android:id="@+id/bnm_preferences"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/menu_preferences" />
+</menu>
